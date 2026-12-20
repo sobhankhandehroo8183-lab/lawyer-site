@@ -1,0 +1,53 @@
+import { useMemo, useState } from 'react'
+import ArticlesHero from '@/components/articles/ArticlesHero'
+import ArticlesFilter from '@/components/articles/ArticlesFilter'
+import ArticleCard from '@/components/articles/ArticleCard'
+import Container from '@/components/ui/Container'
+import { articles, articleCategories } from '@/data/articles'
+
+export default function ArticlesPage() {
+  const [search, setSearch] = useState('')
+  const [category, setCategory] = useState('همه')
+
+  const filtered = useMemo(() => {
+    return articles.filter((a) => {
+      const matchCat = category === 'همه' || a.category === category
+      const q = search.trim()
+      const matchSearch =
+        !q ||
+        a.title.includes(q) ||
+        a.excerpt.includes(q) ||
+        a.content.includes(q)
+      return matchCat && matchSearch
+    })
+  }, [search, category])
+
+  return (
+    <>
+      <ArticlesHero />
+      <section className="py-16">
+        <Container>
+          <ArticlesFilter
+            search={search}
+            onSearch={setSearch}
+            category={category}
+            onCategory={setCategory}
+            categories={articleCategories}
+          />
+
+          {filtered.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-20 text-center text-slate-500">
+              مقاله‌ای با این مشخصات پیدا نشد.
+            </div>
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filtered.map((a) => (
+                <ArticleCard key={a.id} article={a} />
+              ))}
+            </div>
+          )}
+        </Container>
+      </section>
+    </>
+  )
+}
