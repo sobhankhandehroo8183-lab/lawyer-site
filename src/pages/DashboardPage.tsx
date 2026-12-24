@@ -35,28 +35,29 @@ export default function DashboardPage() {
   }
 
   return (
-    <section className="py-12">
+    <section className="py-8 sm:py-12">
       <Container>
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-900 text-amber-400">
-              <UserCircle2 className="h-8 w-8" />
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 sm:mb-8">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-amber-400 sm:h-14 sm:w-14">
+              <UserCircle2 className="h-6 w-6 sm:h-8 sm:w-8" />
             </span>
             <div>
-              <h1 className="text-2xl font-black text-slate-900">پنل کاربری</h1>
-              <p className="text-sm text-slate-500">
-                خوش آمدید، {user?.fullName || 'کاربر'} — درخواست‌ها و پرداخت‌های خود را مدیریت کنید.
+              <h1 className="text-xl font-black text-slate-900 sm:text-2xl">
+                پنل کاربری
+              </h1>
+              <p className="text-xs text-slate-500 sm:text-sm">
+                خوش آمدید، {user?.fullName || 'کاربر'}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-4">
+        <div className="grid gap-4 sm:gap-6 lg:grid-cols-4">
           <div className="lg:col-span-1">
             <DashboardSidebar active={tab} onChange={setTab} />
           </div>
-
-          <div className="space-y-6 lg:col-span-3">{renderContent()}</div>
+          <div className="space-y-4 sm:space-y-6 lg:col-span-3">{renderContent()}</div>
         </div>
       </Container>
     </section>

@@ -9,7 +9,8 @@ import { useSeo } from '@/hooks/useSeo'
 export default function ArticlesPage() {
   useSeo({
     title: 'کتب و مقالات',
-    description: 'مجموعه مقالات و کتب تخصصی حقوقی شامل حقوق مدنی، کیفری، خانواده و دعاوی ملکی.',
+    description:
+      'مجموعه مقالات و کتب تخصصی حقوقی شامل حقوق مدنی، کیفری، خانواده و دعاوی ملکی.',
     url: 'https://mohammadi-law.ir/articles',
   })
 
@@ -32,7 +33,7 @@ export default function ArticlesPage() {
   return (
     <>
       <ArticlesHero />
-      <section className="py-16">
+      <section className="py-10 sm:py-16">
         <Container>
           <ArticlesFilter
             search={search}
@@ -43,11 +44,11 @@ export default function ArticlesPage() {
           />
 
           {filtered.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-20 text-center text-slate-500">
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center text-sm text-slate-500 sm:py-20 sm:text-base">
               مقاله‌ای با این مشخصات پیدا نشد.
             </div>
           ) : (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {filtered.map((a) => (
                 <ArticleCard key={a.id} article={a} />
               ))}

@@ -1,53 +1,60 @@
-import { useMemo, useState } from 'react'
-import ArticlesHero from '@/components/articles/ArticlesHero'
-import ArticlesFilter from '@/components/articles/ArticlesFilter'
-import ArticleCard from '@/components/articles/ArticleCard'
+import { useState } from 'react'
 import Container from '@/components/ui/Container'
-import { articles, articleCategories } from '@/data/articles'
+import AdminLayout from '@/components/admin/AdminLayout'
+import AdminOverview from '@/components/admin/AdminOverview'
+import AdminRequests from '@/components/admin/AdminRequests'
+import AdminUsers from '@/components/admin/AdminUsers'
+import AdminPayments from '@/components/admin/AdminPayments'
+import AdminArticles from '@/components/admin/AdminArticles'
+import AdminSettings from '@/components/admin/AdminSettings'
+import { ShieldCheck } from 'lucide-react'
 
-export default function ArticlesPage() {
-  const [search, setSearch] = useState('')
-  const [category, setCategory] = useState('همه')
+type Tab = 'overview' | 'requests' | 'users' | 'payments' | 'articles' | 'settings'
 
-  const filtered = useMemo(() => {
-    return articles.filter((a) => {
-      const matchCat = category === 'همه' || a.category === category
-      const q = search.trim()
-      const matchSearch =
-        !q ||
-        a.title.includes(q) ||
-        a.excerpt.includes(q) ||
-        a.content.includes(q)
-      return matchCat && matchSearch
-    })
-  }, [search, category])
+export default function AdminPage() {
+  const [tab, setTab] = useState<Tab>('overview')
+
+  const renderContent = () => {
+    switch (tab) {
+      case 'overview':
+        return <AdminOverview />
+      case 'requests':
+        return <AdminRequests />
+      case 'users':
+        return <AdminUsers />
+      case 'payments':
+        return <AdminPayments />
+      case 'articles':
+        return <AdminArticles />
+      case 'settings':
+        return <AdminSettings />
+    }
+  }
 
   return (
-    <>
-      <ArticlesHero />
-      <section className="py-16">
-        <Container>
-          <ArticlesFilter
-            search={search}
-            onSearch={setSearch}
-            category={category}
-            onCategory={setCategory}
-            categories={articleCategories}
-          />
+    <section className="py-8 sm:py-12">
+      <Container>
+        <div className="mb-6 flex items-center gap-3 sm:mb-8 sm:gap-4">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-amber-400 sm:h-14 sm:w-14">
+            <ShieldCheck className="h-6 w-6 sm:h-8 sm:w-8" />
+          </span>
+          <div>
+            <h1 className="text-xl font-black text-slate-900 sm:text-2xl">
+              پنل مدیریت
+            </h1>
+            <p className="text-xs text-slate-500 sm:text-sm">
+              مدیریت کاربران، درخواست‌ها، پرداخت‌ها، مقالات و تنظیمات سئو
+            </p>
+          </div>
+        </div>
 
-          {filtered.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-20 text-center text-slate-500">
-              مقاله‌ای با این مشخصات پیدا نشد.
-            </div>
-          ) : (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((a) => (
-                <ArticleCard key={a.id} article={a} />
-              ))}
-            </div>
-          )}
-        </Container>
-      </section>
-    </>
+        <div className="grid gap-4 sm:gap-6 lg:grid-cols-4">
+          <div className="lg:col-span-1">
+            <AdminLayout active={tab} onChange={setTab} />
+          </div>
+          <div className="lg:col-span-3">{renderContent()}</div>
+        </div>
+      </Container>
+    </section>
   )
 }

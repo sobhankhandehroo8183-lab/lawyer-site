@@ -22,16 +22,25 @@ export default function DashboardStats() {
   ]
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
       {stats.map((s) => (
-        <div key={s.label} className="rounded-2xl border border-slate-200 bg-white p-5 transition-shadow hover:shadow-lg">
+        <div
+          key={s.label}
+          className="rounded-2xl border border-slate-200 bg-white p-4 transition-shadow hover:shadow-lg sm:p-5"
+        >
           <div className="flex items-center justify-between">
-            <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${s.color}`}>
-              <s.icon className="h-6 w-6" />
+            <span
+              className={`flex h-9 w-9 items-center justify-center rounded-xl sm:h-11 sm:w-11 ${s.color}`}
+            >
+              <s.icon className="h-5 w-5 sm:h-6 sm:w-6" />
             </span>
-            <span className="text-3xl font-black text-slate-900">{s.value}</span>
+            <span className="text-2xl font-black text-slate-900 sm:text-3xl">
+              {s.value}
+            </span>
           </div>
-          <p className="mt-3 text-sm font-medium text-slate-600">{s.label}</p>
+          <p className="mt-2 text-xs font-medium text-slate-600 sm:mt-3 sm:text-sm">
+            {s.label}
+          </p>
         </div>
       ))}
     </div>

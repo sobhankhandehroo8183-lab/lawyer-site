@@ -10,23 +10,23 @@ export default function CheckoutHero() {
       </div>
 
       <Container className="relative">
-        <div className="py-16 text-center lg:py-20">
-          <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-sm font-medium text-amber-400">
+        <div className="py-12 text-center sm:py-16 lg:py-20">
+          <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-400 sm:px-4 sm:text-sm">
             <CreditCard className="h-4 w-4" />
             پرداخت امن
           </span>
-          <h1 className="mx-auto mt-6 max-w-3xl text-3xl font-black leading-tight sm:text-4xl">
+          <h1 className="mx-auto mt-4 max-w-3xl text-2xl font-black leading-tight sm:mt-6 sm:text-3xl lg:text-4xl">
             تکمیل
             <span className="bg-gradient-to-l from-amber-400 to-amber-600 bg-clip-text text-transparent">
               {' '}
               پرداخت
             </span>
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-slate-300">
+          <p className="mx-auto mt-3 max-w-xl text-sm text-slate-300 sm:mt-4 sm:text-base">
             اطلاعات پرداخت خود را وارد کنید و سفارش خود را نهایی نمایید.
           </p>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-slate-300">
+          <div className="mt-6 flex flex-wrap justify-center gap-4 text-xs text-slate-300 sm:mt-8 sm:gap-6 sm:text-sm">
             <div className="flex items-center gap-2">
               <Lock className="h-4 w-4 text-emerald-400" />
               <span>رمزنگاری کامل</span>
