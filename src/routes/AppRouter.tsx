@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { PATHS } from './paths'
 import Layout from '@/components/layout/Layout'
 import ProtectedRoute from '@/components/routes/ProtectedRoute'
+import ScrollToTop from '@/components/routes/ScrollToTop'
 import HomePage from '@/pages/HomePage'
 import AboutPage from '@/pages/AboutPage'
 import ConsultationPage from '@/pages/ConsultationPage'
@@ -19,6 +20,7 @@ import NotFoundPage from '@/pages/NotFoundPage'
 export default function AppRouter() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <ScrollToTop />
       <Routes>
         <Route element={<Layout />}>
           <Route path={PATHS.HOME} element={<HomePage />} />
